@@ -1,0 +1,51 @@
+# Node / pnpm
+node_modules/
+.pnpm-store/
+*.tsbuildinfo
+
+# Build output
+dist/
+build/
+.cache/
+
+# Tests and coverage
+coverage/
+test-results/
+playwright-report/
+blob-report/
+lcov.info
+
+# Local data: the SQLite database, its WAL files and backups never leave the
+# machine. Test fixtures are synthetic and live in tests/fixtures/.
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+/data/
+/backups/
+
+# Bank exports must never be committed, not even by accident. Synthetic OFX
+# fixtures for the importer tests are the only exception.
+*.ofx
+*.qfx
+!/tests/fixtures/**/*.ofx
+/imports/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Personal sandbox config (ai-jail)
+.ai-jail
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store

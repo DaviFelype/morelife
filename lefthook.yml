@@ -1,0 +1,35 @@
+# Git hooks. Installed by scripts/bootstrap.sh (`lefthook install`).
+pre-commit:
+  parallel: true
+  jobs:
+    - name: gitleaks
+      run: gitleaks git --pre-commit --staged --redact --no-banner
+
+    # Biome comes from node_modules (third-party code), so it runs sandboxed.
+    # Skipped until the workspace exists (phase 2).
+    - name: biome
+      glob: "*.{ts,tsx,js,jsx,mjs,cjs,json,jsonc,css}"
+      skip:
+        - run: test ! -f package.json
+      run: scripts/sandbox.sh pnpm exec biome check --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+
+    - name: actionlint
+      glob: ".github/workflows/*.{yml,yaml}"
+      run: actionlint {staged_files}
+
+    - name: zizmor
+      glob: ".github/workflows/*.{yml,yaml}"
+      run: zizmor --offline {staged_files}
+
+    - name: hadolint
+      glob:
+        - "Containerfile"
+        - "Dockerfile"
+        - "**/Containerfile"
+        - "**/Dockerfile"
+      run: hadolint {staged_files}
+
+commit-msg:
+  jobs:
+    - name: conventional-commit
+      run: cog verify --file {1}
