@@ -1,0 +1,9 @@
+# Allowlist: only what the image needs reaches the build context, so .git,
+# node_modules, local databases or a stray .env can never end up in a layer.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!apps/server/package.json
+!apps/server/src
+apps/server/src/**/*.test.ts
