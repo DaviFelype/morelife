@@ -27,14 +27,6 @@ export function createApp(options: AppOptions): Hono {
 }
 
 const securityHeaders = secureHeaders({
-  // Nothing is loaded from these responses yet; phase 2 opens what the web app
-  // needs, still without 'unsafe-inline'.
-  contentSecurityPolicy: {
-    defaultSrc: ["'none'"],
-    baseUri: ["'none'"],
-    formAction: ["'none'"],
-    frameAncestors: ["'none'"],
-  },
   xFrameOptions: "DENY",
   referrerPolicy: "no-referrer",
   crossOriginOpenerPolicy: "same-origin",
