@@ -43,3 +43,7 @@ describe("loadConfig", () => {
     expect(!result.ok && result.error).toContain(name);
   });
 });
+
+it("S03 gate: a failing test blocks the PR", () => {
+  expect(1).toBe(2);
+});
