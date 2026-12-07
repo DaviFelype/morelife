@@ -3,8 +3,9 @@
 A personal life manager that runs on your own machine: finances, goals,
 achievements and habits, in one place.
 
-> **Status:** phase 0 (decisions and tooling). There is no app code yet. See
-> [docs/ROADMAP.md](docs/ROADMAP.md) (in Portuguese) for the plan.
+> **Status:** phase 1 (CI, CD and security pipeline). There is only a hello
+> world server so far. See [docs/ROADMAP.md](docs/ROADMAP.md) (in Portuguese)
+> for the plan.
 
 ## What it will do
 

@@ -216,19 +216,22 @@ Igual ao thedailybugle.
 Concluída em 2026-12-06 (commit `101010a`).
 
 ### Fase 1 — Pipeline de CI, CD e segurança (antes de qualquer funcionalidade)
-- [ ] Estratégia de teste 000.
-- [ ] Workspace pnpm mínimo (`pnpm-workspace.yaml` com as regras da ADR-0001) e
+- [x] Estratégia de teste 000 (aprovada em 2026-12-06).
+- [x] Workspace pnpm mínimo (`pnpm-workspace.yaml` com as regras da ADR-0001) e
   um "hello world" HTTP só para o pipeline ter o que verificar.
-- [ ] `ci.yml`: Biome → tsc → Vitest + cobertura → checagem de commits → testes do sandbox.
-- [ ] `security.yml`: Semgrep, CodeQL, pnpm audit, OSV-Scanner, gitleaks, zizmor,
+- [x] `ci.yml`: Biome → tsc → Vitest + cobertura → checagem de commits → testes do sandbox.
+- [x] `security.yml`: Semgrep, CodeQL, pnpm audit, OSV-Scanner, gitleaks, zizmor,
   actionlint, Scorecard.
-- [ ] `dast.yml`: ZAP contra o "hello world" rodando no contêiner.
-- [ ] `release.yml`: tag `v*` → imagem distroless → Hadolint, Trivy, Grype → SBOM
+- [x] `dast.yml`: ZAP contra o "hello world" rodando no contêiner.
+- [x] `release.yml` (ensaio em PR; publicação só em tag): tag `v*` → imagem distroless → Hadolint, Trivy, Grype → SBOM
   → cosign + SLSA → GHCR.
-- [ ] `mise.ci.toml` e `dependabot.yml`.
+- [x] `mise.ci.toml` e `dependabot.yml`.
 
 **Pronto quando:** PRs com vulnerabilidades propositais (uma por gate) são
 bloqueados, e os checks viram obrigatórios no ruleset.
+
+Concluída em 2026-12-06 (PR #1). Resultado dos casos S01–S16 em
+`docs/test-strategy/000-pipeline-ci.md` (PRs #2–#16 e #18).
 
 ### Fase 2 — Walking skeleton (ponta a ponta com dados falsos)
 - [ ] Estratégia de teste 001 (inclui a escolha do driver SQLite, ver ADR-0001).
