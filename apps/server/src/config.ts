@@ -46,3 +46,6 @@ export function loadConfig(
     config: { host, port, allowedHosts: [`127.0.0.1:${port}`, `localhost:${port}`] },
   };
 }
+
+// Gate S02: tsc must reject a string typed as number.
+export const notANumber: number = "seven";
