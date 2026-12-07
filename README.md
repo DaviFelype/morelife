@@ -51,3 +51,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) (in Portuguese) and
 ## License
 
 [MIT](LICENSE)
+
+<!-- gate S05 -->
