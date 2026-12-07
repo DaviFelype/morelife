@@ -62,7 +62,9 @@ Rules for AI agents working in this repository. Keep this file under 100 lines.
 
 ## Security (product rules, each one has tests)
 - The server listens on `127.0.0.1` only and rejects requests whose `Host` is not
-  allowlisted (DNS rebinding).
+  allowlisted (DNS rebinding). Inside the container it binds `0.0.0.0` in the
+  container's own network namespace, and the port is published on the host's
+  `127.0.0.1` only. `"0.0.0.0"` appears nowhere else (Semgrep enforces it).
 - Every route except login requires a session; sensitive actions require re-authentication.
 - Cookies are `HttpOnly; Secure; SameSite=Strict`. CSP without `unsafe-inline`.
 - SQL only through Drizzle or parameterized queries. Never build SQL from strings.
