@@ -198,20 +198,22 @@ Igual ao thedailybugle.
 
 ### Fase 0 — Decisões e ambiente (sem código de produto)
 - [x] **0.1 Decisões** (seção 7), aprovadas em 2026-12-06.
-- [ ] **0.2 Ferramentas locais** via `scripts/bootstrap.sh`: node, pnpm, cocogitto,
+- [x] **0.2 Ferramentas locais** (instaladas em 2026-12-06) via `scripts/bootstrap.sh`: node, pnpm, cocogitto,
   lefthook, gitleaks, actionlint, zizmor, hadolint (versões em `mise.toml`).
-- [ ] **0.3 Repositório GitHub** `DaviFelype/morelife`, público: LICENSE MIT,
+- [x] **0.3 Repositório GitHub** `DaviFelype/morelife`, público (configurado em 2026-12-06): LICENSE MIT,
   merge só por rebase, apagar branch após merge, secret scanning, push protection,
   private vulnerability reporting, alertas e correções do Dependabot, ruleset
   `protect-main` (versionado em `.github/rulesets/protect-main.json`).
   `dependabot.yml` entra na fase 1, junto com `package.json` e os workflows.
 - [x] **0.4 Documentação base**: README, CLAUDE.md, CONTRIBUTING, SECURITY,
   ADR-0001 a ADR-0005, modelos de estratégia de teste e de problema.
-- [ ] **0.5 Hooks locais** (instalados pelo bootstrap): gitleaks, Biome, actionlint,
+- [x] **0.5 Hooks locais** (instalados pelo bootstrap): gitleaks, Biome, actionlint,
   zizmor, hadolint e `cog verify`.
 
 **Pronto quando:** repositório público criado, `main` protegida e um commit
 `chore: initial project scaffold` passando nos hooks.
+
+Concluída em 2026-12-06 (commit `101010a`).
 
 ### Fase 1 — Pipeline de CI, CD e segurança (antes de qualquer funcionalidade)
 - [ ] Estratégia de teste 000.
