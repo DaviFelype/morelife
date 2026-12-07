@@ -1,0 +1,79 @@
+name: dast
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: morelife-server:dast
+  # Pinned by digest; 2.17.1 was less than 7 days old on 2026-12-06.
+  ZAP_IMAGE: ghcr.io/zaproxy/zaproxy:2.17.0@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+
+jobs:
+  zap:
+    name: zap
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the server image
+        run: docker build --pull --tag "$IMAGE" --file Containerfile .
+
+      # T15: the same restrictions as the Quadlet unit on the owner's PC.
+      - name: Run it hardened, published on 127.0.0.1 only
+        run: >-
+          docker run --detach --name server
+          --read-only --cap-drop=ALL --security-opt no-new-privileges
+          --publish 127.0.0.1:7400:7400 "$IMAGE"
+
+      - name: Wait for the health check
+        run: |
+          for _ in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:7400/healthz >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          docker logs server
+          exit 1
+
+      - name: Refuse a foreign Host header (DNS rebinding)
+        run: |
+          status="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            --header 'Host: evil.example' http://127.0.0.1:7400/healthz)"
+          echo "Host: evil.example -> $status"
+          test "$status" = 421
+
+      - name: ZAP baseline scan
+        run: |
+          # ZAP runs as uid 1000 and writes its reports next to the rules.
+          mkdir zap
+          cp .zap/rules.tsv zap/
+          chmod a+rwx zap
+          # -I: warnings are reported but only FAIL rules block.
+          docker run --rm --network host --volume "$PWD/zap:/zap/wrk:rw" "$ZAP_IMAGE" \
+            zap-baseline.py -t http://127.0.0.1:7400/healthz -c rules.tsv -I -r report.html
+
+      - name: Upload the ZAP report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: zap-report
+          path: zap/report.html
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Server logs
+        if: always()
+        run: docker logs server || true

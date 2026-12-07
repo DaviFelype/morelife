@@ -1,0 +1,11 @@
+# ZAP baseline rules for dast.yml: rule id, action, name. FAIL blocks the PR.
+# Headers are product rules (ADR-0004), so their absence fails the scan.
+10020	FAIL	Anti-clickjacking header missing
+10021	FAIL	X-Content-Type-Options header missing
+10036	FAIL	Server leaks version information via the Server header
+10037	FAIL	Server leaks information via X-Powered-By
+10038	FAIL	Content Security Policy header not set
+10055	FAIL	CSP: unsafe or wildcard directives
+10063	FAIL	Permissions Policy header not set
+10049	WARN	Storable and cacheable content
+90004	WARN	Insufficient site isolation against Spectre (COEP is not set on JSON responses)
