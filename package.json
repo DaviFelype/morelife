@@ -10,8 +10,8 @@
     "lint": "biome ci .",
     "format": "biome format --write .",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test": "vitest run --configLoader native",
+    "test:coverage": "vitest run --configLoader native --coverage"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",

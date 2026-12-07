@@ -2,7 +2,9 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   // Caches stay in .cache/, the only writable cache folder inside
-  // scripts/sandbox.sh; node_modules is read-only there.
+  // scripts/sandbox.sh; node_modules is read-only there. For the same reason
+  // the scripts load this file with --configLoader native: the default loader
+  // writes a bundled copy to node_modules/.vite-temp.
   cacheDir: ".cache/vite",
   test: {
     include: ["apps/*/src/**/*.test.ts", "apps/*/test/**/*.test.ts"],
