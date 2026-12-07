@@ -1,0 +1,10 @@
+rules:
+  - id: ts-no-bind-all
+    languages: [typescript, javascript]
+    message: >-
+      The server listens on 127.0.0.1 only. "0.0.0.0" belongs in the
+      Containerfile alone, where it means the container's own network
+      namespace (strategy 000, rule 6).
+    severity: ERROR
+    pattern: |
+      "0.0.0.0"

@@ -1,0 +1,35 @@
+rules:
+  - id: ts-no-shell
+    languages: [typescript, javascript]
+    message: >-
+      Never run commands through a shell: any interpolated value could inject
+      commands (CLAUDE.md, security rules). Use execFile or spawn with an
+      argument array and no `shell` option.
+    severity: ERROR
+    pattern-either:
+      - patterns:
+          - pattern-either:
+              - pattern: import { exec } from "$MODULE"
+              - pattern: import { execSync } from "$MODULE"
+              - pattern: |
+                  import * as $CP from "$MODULE";
+                  ...
+                  $CP.exec(...);
+              - pattern: |
+                  import * as $CP from "$MODULE";
+                  ...
+                  $CP.execSync(...);
+          - metavariable-regex:
+              metavariable: $MODULE
+              regex: ^(node:)?child_process$
+      - patterns:
+          - pattern-either:
+              - pattern: "$FUNCTION(..., {..., shell: $VALUE, ...})"
+              - pattern: "$MODULE.$FUNCTION(..., {..., shell: $VALUE, ...})"
+          - metavariable-regex:
+              metavariable: $FUNCTION
+              regex: ^(spawn|spawnSync|execFile|execFileSync)$
+          - metavariable-pattern:
+              metavariable: $VALUE
+              patterns:
+                - pattern-not: "false"

@@ -1,0 +1,10 @@
+rules:
+  - id: react-no-dangerous-html
+    languages: [typescript, javascript]
+    message: >-
+      dangerouslySetInnerHTML renders raw HTML, and bank descriptions are
+      untrusted input (XSS). Render text through React, which escapes it.
+    severity: ERROR
+    pattern-either:
+      - pattern: <$ELEMENT dangerouslySetInnerHTML={$HTML} />
+      - pattern: "{..., dangerouslySetInnerHTML: $HTML, ...}"

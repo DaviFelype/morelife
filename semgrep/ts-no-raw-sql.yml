@@ -1,0 +1,22 @@
+rules:
+  - id: ts-no-raw-sql
+    languages: [typescript, javascript]
+    message: >-
+      SQL built from strings allows injection. Use Drizzle's query builder or
+      parameterized statements with placeholders (CLAUDE.md, security rules).
+    severity: ERROR
+    pattern-either:
+      - pattern: sql.raw(...)
+      - patterns:
+          - pattern-either:
+              - pattern: $DB.$METHOD(`...${$VALUE}...`, ...)
+              - pattern: $DB.$METHOD("..." + $VALUE, ...)
+              - pattern: $DB.$METHOD($VALUE + "...", ...)
+          # Only methods that take SQL text.
+          - metavariable-regex:
+              metavariable: $METHOD
+              regex: ^(exec|prepare|run|all|get|query|execute|unsafe)$
+          # Not a regular expression literal: /re/.exec(text) is not SQL.
+          - metavariable-regex:
+              metavariable: $DB
+              regex: ^[^/]
