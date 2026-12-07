@@ -17,7 +17,8 @@ COPY apps/server/src apps/server/src
 RUN pnpm --filter @morelife/server deploy --prod --frozen-lockfile --ignore-scripts /out
 
 # --- Runtime: distroless, no shell, no package manager, non-root -------------
-FROM gcr.io/distroless/nodejs26-debian13:nonroot@sha256:856db4bb580bcae43603aeba041fb63ed778add6d65a48a09dcdf6005a271b2c
+# Gate S15: a January 2024 base image with known CVEs.
+FROM gcr.io/distroless/nodejs20-debian12@sha256:c63fbd00d837baee8160c764124f9f33a9bea2b38e0c4d6306453e43ac6bf443
 
 WORKDIR /app
 # Owned by root and not writable by the nonroot user that runs the server.
