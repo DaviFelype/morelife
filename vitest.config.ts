@@ -10,7 +10,9 @@ export default defineConfig({
     include: ["apps/*/src/**/*.test.ts", "apps/*/test/**/*.test.ts"],
     coverage: {
       provider: "v8",
-      reportsDirectory: "coverage",
+      // A subfolder: coverage/ itself is a bind mount in the sandbox, and Vitest
+      // removes the reports folder before writing.
+      reportsDirectory: "coverage/report",
       include: ["apps/*/src/**/*.ts"],
       // main.ts only wires config, server and signals together; it runs in a
       // child process (test/process.test.ts), where v8 coverage cannot see it.
