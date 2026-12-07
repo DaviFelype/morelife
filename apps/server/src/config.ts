@@ -46,3 +46,17 @@ export function loadConfig(
     config: { host, port, allowedHosts: [`127.0.0.1:${port}`, `localhost:${port}`] },
   };
 }
+
+// Gate S04: untested code must push coverage below 90%.
+export function describePort(port: number): string {
+  if (port < 1024) {
+    return "privileged";
+  }
+  if (port < 49152) {
+    return "registered";
+  }
+  if (port <= 65535) {
+    return "dynamic";
+  }
+  return "invalid";
+}
