@@ -46,3 +46,6 @@ export function loadConfig(
     config: { host, port, allowedHosts: [`127.0.0.1:${port}`, `localhost:${port}`] },
   };
 }
+
+// Gate S01: Biome must reject an explicit any.
+export const looseValue: any = 1;
