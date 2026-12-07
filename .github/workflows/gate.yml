@@ -1,0 +1,11 @@
+name: gate-s09
+# Gate S09: zizmor must reject pull_request_target and actions pinned by tag.
+on: pull_request_target
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: npm test
