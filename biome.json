@@ -8,6 +8,7 @@
       "!**/.cache",
       "!**/coverage",
       "!pnpm-lock.yaml",
+      "!semgrep",
       "!**/*.md",
       "!**/*.yml",
       "!**/*.yaml"

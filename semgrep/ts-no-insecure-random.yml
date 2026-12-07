@@ -1,0 +1,9 @@
+rules:
+  - id: ts-no-insecure-random
+    languages: [typescript, javascript]
+    message: >-
+      Math.random() is predictable. Use node:crypto (randomBytes, randomUUID,
+      randomInt) or crypto.getRandomValues for ids, tokens and anything that
+      must not be guessed.
+    severity: ERROR
+    pattern: Math.random()
