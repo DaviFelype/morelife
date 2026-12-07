@@ -2,7 +2,7 @@
 
 - **Status:** aprovada em 2026-12-06
 - **Fase do roadmap:** 1
-- **PR:** <link quando existir>
+- **PR:** [#1](https://github.com/DaviFelype/morelife/pull/1)
 
 ## Objetivo
 
@@ -243,16 +243,16 @@ Sem fixtures nesta leva. O pacote local com `postinstall` do S25 fica em
 
 ## Critério de pronto
 
-- [ ] T01–T19 e S17–S25 automatizados e passando.
-- [ ] Cobertura de linhas de `apps/server/src` ≥ 90% (a regra para `domain/` e
+- [x] T01–T19 e S17–S25 automatizados e passando.
+- [x] Cobertura de linhas de `apps/server/src` ≥ 90% (a regra para `domain/` e
   `application/` passa a valer quando eles existirem, na fase 2).
-- [ ] Todos os workflows verdes no PR desta leva; `release.yml` verde em ensaio.
-- [ ] S01–S16 vermelhos no job esperado, com links registrados aqui.
-- [ ] Ruleset da `main` exige `commits`, `lint`, `typecheck`, `test`, `sandbox`,
+- [x] Todos os workflows verdes no PR desta leva; `release.yml` verde em ensaio.
+- [x] S01–S16 vermelhos no job esperado, com links registrados aqui.
+- [x] Ruleset da `main` exige `commits`, `lint`, `typecheck`, `test`, `sandbox`,
   `gitleaks`, `pnpm-audit`, `osv-scanner`, `semgrep`, `workflows`, `image` e `zap`.
   CodeQL fica de fora até uma semana sem falso positivo.
-- [ ] `CLAUDE.md` com a regra do `0.0.0.0` dentro do contêiner (regra 6).
-- [ ] Falhas não óbvias registradas em `docs/problems/`.
+- [x] `CLAUDE.md` com a regra do `0.0.0.0` dentro do contêiner (regra 6).
+- [x] Falhas não óbvias registradas em `docs/problems/`.
 
 ## Riscos
 
@@ -285,4 +285,52 @@ Sem fixtures nesta leva. O pacote local com `postinstall` do S25 fica em
 
 ## Resultado
 
-Preenchido ao fim da leva.
+Registrado em 2026-12-06. Os PRs de prova tinham como base a `ci/pipeline` e foram
+criados pela API de dados do Git (um commit por caso, sem hooks locais).
+
+**PR desta leva (#1), todos os workflows verdes:** [ci](https://github.com/DaviFelype/morelife/actions/runs/47726547380),
+[security](https://github.com/DaviFelype/morelife/actions/runs/47726547496), [dast](https://github.com/DaviFelype/morelife/actions/runs/47726547374),
+[release](https://github.com/DaviFelype/morelife/actions/runs/47726547427) (ensaio: `publish` pulado fora de tag). Cobertura de 100%
+(linhas e ramos), 38 testes; `tests/sandbox/run.sh` com 0 falhas e 0 casos pulados.
+
+| ID | PR | Bloqueado por | Run |
+|---|---|---|---|
+| S01 | #2 | `ci / lint` (`noExplicitAny`) | [ci](https://github.com/DaviFelype/morelife/actions/runs/47726802661/job/146326852822) |
+| S02 | #3 | `ci / typecheck` | [ci](https://github.com/DaviFelype/morelife/actions/runs/47726813116/job/146326885361) |
+| S03 | #4 | `ci / test`; também `ci / sandbox` | [ci](https://github.com/DaviFelype/morelife/actions/runs/47726825030/job/146326924842) |
+| S04 | #5 | `ci / test` (cobertura abaixo de 90%) | [ci](https://github.com/DaviFelype/morelife/actions/runs/47726833496/job/146326952948) |
+| S05 | #6 | `ci / commits` | [ci](https://github.com/DaviFelype/morelife/actions/runs/47726844329/job/146326988324) |
+| S06 | #7 | `pnpm-audit`, `osv-scanner` (`lodash 4.17.20`, CVE-2021-23337); também `release / image` (Trivy e Grype acharam o lodash na imagem) | [security](https://github.com/DaviFelype/morelife/actions/runs/47726854578/job/146327020034) |
+| S07 | #8 | instalação em todos os jobs com dependências (`ERR_PNPM_IGNORED_BUILDS: core-js@3.51.0`) | [ci](https://github.com/DaviFelype/morelife/actions/runs/47726866176/job/146327054922) |
+| S08 | #9 | instalação em todos os jobs com dependências (`ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`, `@biomejs/biome 2.6.10` de 2026-12-03) | [ci](https://github.com/DaviFelype/morelife/actions/runs/47726878525/job/146327093120) |
+| S09 | #10 | `security / workflows` (zizmor: action sem SHA, `pull_request_target`); também CodeQL (Actions) e Semgrep do registro | [security](https://github.com/DaviFelype/morelife/actions/runs/47726888909/job/146327124639) |
+| S10 | #11 | `security / semgrep` (`ts-no-shell`) | [security](https://github.com/DaviFelype/morelife/actions/runs/47726900433/job/146327159319) |
+| S11 | #12 | `security / semgrep` (`ts-no-raw-sql`) | [security](https://github.com/DaviFelype/morelife/actions/runs/47726909692/job/146327190881) |
+| S12 | #13 | `security / semgrep` (`ts-no-bind-all`) | [security](https://github.com/DaviFelype/morelife/actions/runs/47726919570/job/146327222925) |
+| S13 | #14 | `security / gitleaks` (`github-pat`). A push protection do GitHub **não** bloqueou o commit criado pela API de dados do Git | [security](https://github.com/DaviFelype/morelife/actions/runs/47726929222/job/146327255956) |
+| S14 | #15 | `release / image` (Hadolint DL3002, antes do build) | [release](https://github.com/DaviFelype/morelife/actions/runs/47726940199/job/146327289208) |
+| S15 | #16 | `release / image`: gate de configuração (Node 20), Trivy (14 CVEs, uma crítica no `libssl3`) e Grype; também `dast / zap` (o Node 20 não roda TypeScript, então o servidor nem sobe) | [release](https://github.com/DaviFelype/morelife/actions/runs/47726949606/job/146327318603) |
+| S16 | #18 | `ci / test` (T04); também `ci / sandbox` | [ci](https://github.com/DaviFelype/morelife/actions/runs/47727890329/job/146330264561) |
+
+Observações:
+
+- **S16 foi refeito.** A primeira versão (#17) usava `contentSecurityPolicy: false`,
+  que não é um valor válido, e o `typecheck` falhou por esse motivo. A nova versão
+  apaga o bloco da CSP.
+- **O ZAP não pegou o S16.** A regra 10038 do ZAP só avalia respostas HTML, e o hello
+  world só responde JSON. A CSP é garantida pelo T04 por enquanto; o ZAP passa a
+  valer para ela quando o front servir HTML (fase 2). A tabela de casos de segurança
+  previa `dast / zap` também; o resultado real fica registrado aqui.
+- **gitleaks vermelho em quase todos os PRs:** contaminação do S13, porque o checkout
+  com `fetch-depth: 0` baixa todas as branches. Ver
+  `docs/problems/2026-12-06-gitleaks-scans-every-branch.md`.
+- **Node da imagem:** a distroless traz o Node 26.14.0; o mise fixa 26.13.1. A linha
+  confere (`check-image.sh`), como previsto nos riscos.
+- **Nenhuma dependência precisou de script de instalação:** `allowBuilds` continua vazio.
+- **Ajustes do sandbox** durante a implementação: Vitest com `--configLoader native` e
+  relatórios em `coverage/report`. Ver
+  `docs/problems/2026-12-06-vite-config-writes-to-node-modules.md`.
+- **S25 provado de verdade:** o projeto descartável autoriza o script em `allowBuilds`
+  (sem isso, o pnpm sozinho já bloquearia, e o teste passaria à toa); um controle
+  confirma que o script roda numa instalação normal; e tirar o `--ignore-scripts` do
+  `sandbox.sh` faz o S25 falhar.
