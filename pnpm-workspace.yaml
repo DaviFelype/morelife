@@ -1,0 +1,24 @@
+# Supply-chain rules (ADR-0001). Options checked against the pnpm docs on
+# 2026-12-06; see the ADR for what each one blocks.
+packages:
+  - apps/*
+  - packages/*
+  - modules/*
+
+# Only versions published at least 7 days ago, transitive ones included.
+minimumReleaseAge: 10080
+
+# Fail when a new version has weaker trust evidence than older ones
+# (e.g. it lost its provenance: a hijacked maintainer publishing by hand).
+trustPolicy: no-downgrade
+
+# No dependency runs install scripts. An install fails on any build nobody
+# has ruled on; exceptions need the owner's approval, recorded in the PR.
+strictDepBuilds: true
+allowBuilds: {}
+
+# Transitive dependencies only from the registry, never git or tarball URLs.
+blockExoticSubdeps: true
+
+# Exact versions in package.json.
+savePrefix: ""
