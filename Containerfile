@@ -31,7 +31,7 @@ ENV NODE_ENV=production \
 
 EXPOSE 7400
 # 65532 is the distroless "nonroot" user; numeric so it never depends on a passwd entry.
-USER 65532:65532
+USER root
 
 # No curl in a distroless image: the check uses Node itself.
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
