@@ -108,7 +108,7 @@ describe("Host guard (DNS rebinding)", () => {
     "127.0.0.1",
     "127.0.0.1.evil.example:7400",
     "localhost:7400.evil.example",
-    " 127.0.0.1:7400",
+    "127.0.0.1:07400",
   ])("T06: answers 421 to Host %j", async (host) => {
     const response = await request("/healthz", host);
 
