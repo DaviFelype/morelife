@@ -25,6 +25,14 @@ describe("startServer", () => {
     expect(response.status).toBe(421);
   });
 
+  it("rejects when the port is already in use", async () => {
+    running = await startServer(createApp({ allowedHosts: [] }), { host: "127.0.0.1", port: 0 });
+
+    await expect(
+      startServer(createApp({ allowedHosts: [] }), { host: "127.0.0.1", port: running.port }),
+    ).rejects.toThrow(/EADDRINUSE/);
+  });
+
   it("stops accepting connections after close", async () => {
     running = await startServer(createApp({ allowedHosts: [] }), { host: "127.0.0.1", port: 0 });
     const { port } = running;
