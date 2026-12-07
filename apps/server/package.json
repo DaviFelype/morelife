@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@hono/node-server": "2.1.11",
+    "core-js": "3.51.0",
     "hono": "4.13.23",
     "zod": "4.6.7"
   }
