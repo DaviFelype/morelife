@@ -41,6 +41,7 @@ jobs:
         run: hadolint Containerfile
 
       - name: Build
+        id: build
         env:
           SOURCE_URL: ${{ github.server_url }}/${{ github.repository }}
           REVISION: ${{ github.sha }}
@@ -51,17 +52,25 @@ jobs:
           --tag "$IMAGE" --file Containerfile .
 
       - name: Configuration gate (non-root, ports, no ADD from URLs, no shell, Node 26)
+        # Every gate runs once the image exists, so each one reports its verdict.
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: scripts/check-image.sh "$IMAGE"
 
       - name: Trivy (high or critical with a fix available fails)
+        # Every gate runs once the image exists, so each one reports its verdict.
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: >-
           trivy image --image-src docker --scanners vuln
           --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$IMAGE"
 
       - name: Grype (high or critical with a fix available fails)
+        # Every gate runs once the image exists, so each one reports its verdict.
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: grype "docker:$IMAGE" --only-fixed --fail-on high
 
       - name: Secrets in the image layers
+        # Every gate runs once the image exists, so each one reports its verdict.
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: trivy image --image-src docker --scanners secret --exit-code 1 "$IMAGE"
 
       - name: SBOM (CycloneDX)
