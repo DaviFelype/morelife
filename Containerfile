@@ -2,7 +2,7 @@
 # them with a 7-day cooldown.
 
 # --- Build: resolve production dependencies -----------------------------------
-FROM docker.io/library/node:26.13.1-trixie-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5 AS build
+FROM docker.io/library/node:26.15.0-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS build
 
 # Node 26 no longer ships corepack. pnpm has no dependencies, and npm checks
 # the registry integrity hash; --ignore-scripts keeps its install inert.
